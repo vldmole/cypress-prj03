@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+
+    "target": "ES6",
+    "module": "commonjs",
+    
+    "baseUrl": ".",
+    
+    "paths": {
+      "@pages": ["cypress/support/pages"],
+      "@elements": ["cypress/support/elements"]
+    }
+  },
+}
