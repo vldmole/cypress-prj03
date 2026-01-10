@@ -23,3 +23,33 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+Cypress.Commands.add('registerUser', (endpoint, userData) => {
+
+  cy.request({
+    method: 'POST',
+    url: endpoint, 
+    body: { user : userData },
+    failOnStatusCode: false
+  });
+
+});
+
+Cypress.Commands.add('registerManyUsers', (endpoint, users) => {
+    
+    const credentials = [];
+    cy.wrap(users).each((user) => {
+        cy.request({
+            method: 'POST',
+            url: endpoint, 
+            body: { user : user },
+            failOnStatusCode: false
+        })
+        .then((interception) => {
+            credentials.push(interception.body.user.token);
+      });
+    })
+    .then(() => {
+        cy.wrap(credentials);
+    });
+});

@@ -7,8 +7,10 @@
     "baseUrl": ".",
     
     "paths": {
-      "@pages": ["cypress/support/pages"],
-      "@elements": ["cypress/support/elements"]
+      "@pages"    : ["cypress/support/pages"],
+      "@elements" : ["cypress/support/elements"],
+      "@api"      : ["cypress/support/api"],
+      "@factories": ["cypress/support/factories",]
     }
   },
 }

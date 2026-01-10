@@ -1,7 +1,6 @@
-import { homePage } from "@pages/home/home.page";
-//import { homePage } from "../../support/pages/home/home.page";
+
 import {HOME_ELEMENTS as elements} from "@elements/home/home.elements"; 
-//import {HOME_ELEMENTS as elements} from "../../support/elements/home/home.elements";
+
 
 describe( "Home test suit", ()=>{
 
@@ -11,13 +10,25 @@ describe( "Home test suit", ()=>{
 
     it("Should have 'Login' button", ()=>{
 
-        cy.contains(elements.header.loginAccessLinkText)
-          .should('have.attr', 'href', '#/login');
+      cy.contains(elements.header.loginAccessLinkText)
+        .should('have.attr', 'href', '#/login');
     });
 
     it("Should have 'Sign Up' button", ()=>{
 
-        cy.contains(elements.header.signupAccessLinkText)
-          .should('have.attr', 'href', '#/register');
+      cy.contains(elements.header.signupAccessLinkText)
+        .should('have.attr', 'href', '#/register');
+    })
+
+    it("Should have a 'Home' button", ()=>{
+      
+      cy.contains(elements.header.homeAccessLinkText)
+        .should('have.attr', 'href', '#/');
+    })
+
+    it("Should have a 'Source Code' button", ()=>{
+      
+      cy.contains(elements.header.sourceCodeAccessLinkText)
+        .should('have.attr', 'href', 'https://github.com/TonyMckes/conduit-realworld-example-app')
     })
 })

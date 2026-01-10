@@ -8,7 +8,7 @@ export default defineConfig({
   env: {
     DEFAULT_NAME: "test",
     DEFAULT_EMAIL: "email@email.com",
-    DEFAULT_PASSWORD: 1234567890
+    DEFAULT_PASSWORD: 123456,
   },
   e2e: {
     baseUrl : "https://conduit-realworld-example-app.fly.dev",
@@ -18,8 +18,10 @@ export default defineConfig({
         webpackOptions: {
           resolve: {
             alias: {
-              "@pages": path.resolve(__dirname, "cypress/support/pages"),
-              "@elements": path.resolve(__dirname, "cypress/support/elements"),
+              "@pages"    : path.resolve(__dirname, "cypress/support/pages"),
+              "@elements" : path.resolve(__dirname, "cypress/support/elements"),
+              "@api"      : path.resolve(__dirname, "cypress/support/api"),
+              "@factories": path.resolve(__dirname, "cypress/support/factories"),
             },
           },
         },

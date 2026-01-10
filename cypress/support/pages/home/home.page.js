@@ -1,5 +1,5 @@
-//import {HOME_ELEMENTS as elements} from "@elements/home/home.elements.js";
-import {HOME_ELEMENTS as elements} from "../../elements/home/home.elements";  
+import {HOME_ELEMENTS as elements} from "@elements/home/home.elements.js";
+
 class HomePage {
 
     accessHomePage(){
@@ -7,15 +7,20 @@ class HomePage {
     }
 
     accessLoginPage(){
-        
+        this.accessHomePage();
         cy.contains(elements.header.loginAccessLinkText)
-          .should('have.attr', 'href', '#/login')
           .click();
     }
 
     acessSignupPage(){
+        this.accessHomePage();
         cy.contains(elements.header.signupAccessLinkText)
-          .should('have.attr', 'href', '#/login')
+          .click();
+    }
+
+    acessSourceCode(){
+        this.accessHomePage();
+        cy.contains(elements.header.sourceCodeAccessLinkText)
           .click();
     }
 }
