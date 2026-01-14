@@ -1,6 +1,6 @@
 import { authFakeFactory } from "@factories/auth.factory";
 import { homePage } from "@pages/home/home.page";
-import { loginPage } from "@pages/login/login.page";
+import { loginPage } from "@pages/auth/login/login.page";
 import { API_ENDPOINTS as endpoints} from "@api/endpoints";
 
 describe("Login test suit with dynamic fake data", ()=>{

@@ -1,6 +1,10 @@
 export const API_ENDPOINTS = Object.freeze({
         
     tags : "/api/tags",
+    
+    articles: "/api/articles",
+    
+    articleEditor: "#/editor",
 
     user: "/api/user",
     users: {

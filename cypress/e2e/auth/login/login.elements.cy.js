@@ -1,5 +1,5 @@
 import { homePage } from "@pages/home/home.page"
-import { LOGIN_ELEMENTS as elements } from "@elements/login/login.elements";
+import { LOGIN_ELEMENTS as elements } from "@elements/auth/login/login.elements";
 
 describe("Login page content test suit", ()=>{
 

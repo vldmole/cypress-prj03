@@ -8,9 +8,10 @@ export default defineConfig({
   env: {
     DEFAULT_NAME: "test",
     DEFAULT_EMAIL: "email@email.com",
-    DEFAULT_PASSWORD: 123456,
+    DEFAULT_PASSWORD: "123456",
   },
   e2e: {
+    specPattern: 'cypress/e2e/**/*.cy.js',
     baseUrl : "https://conduit-realworld-example-app.fly.dev",
 
     setupNodeEvents(on, config) {

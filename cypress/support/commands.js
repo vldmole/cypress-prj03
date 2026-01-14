@@ -24,6 +24,34 @@
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
 
+
+Cypress.Commands.add('loginApi', (url, email, password)=>{
+  
+    cy.session([email, password], ()=>{
+      
+      cy.request({
+        url: url,
+        method: 'POST',
+        body: { user:{
+          email: email,
+          password: password
+        }}
+      })
+      .then( response => {
+        expect(response.status).to.be.eq(200);
+        const storage = {
+          "headers":{
+            "Authorization" : "Token " + response.body.user.token
+          },
+          "isAuth" : true,
+          "loggedUser": response.body.user
+        }
+        const value = JSON.stringify(storage);
+        window.localStorage.setItem("loggedUser", value);
+      })
+    }).as ("postLogin");
+})
+
 Cypress.Commands.add('registerUser', (endpoint, userData) => {
 
   cy.request({

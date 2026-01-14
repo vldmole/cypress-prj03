@@ -1,6 +1,6 @@
 import { homePage } from "@pages/home/home.page"
-import { LOGIN_ELEMENTS as elements } from "@elements/login/login.elements";
-import { loginPage } from "@pages/login/login.page";
+import { LOGIN_ELEMENTS as elements } from "@elements/auth/login/login.elements";
+import { loginPage } from "@pages/auth/login/login.page";
 import { API_ENDPOINTS as endpoints} from "@api/endpoints";
 
 describe("Login test suit",()=>{
@@ -10,7 +10,7 @@ describe("Login test suit",()=>{
         homePage.accessLoginPage();
     });
 
-    it("Should fail with invalid credentials", ()=>{
+    it("Should fail with unknown email", ()=>{
        
         const unknownEmail = 'xyz@unknown.com';
         const invalidPassword = 'xyz_123';
